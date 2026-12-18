@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petualangan Tahfidz</title>
+<meta name="claude:search" content="Aplikasi latihan menghafal Al-Qur'an untuk anak dan pemula: pilih Juz 1–5 atau Juz 25–30, lalu surah dan ayatnya. Tiap juz tampil sebagai peta petualangan surah; tiap surah punya mode dengarkan murattal, setor bacaan dengan suara yang dinilai otomatis, hafalan bertahap (tikrar) dan kuis sambung ayat, lengkapi kata, susun ayat, serta arti ayat, ditutup ujian per juz. Berwarna teal tua, kuning cerah dan merah muda, mirip game kuis tahfidz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0a1719);--card:light-dark(#fff,#12272a);--ink:light-dark(#1d2326,#eef5f3);--mute:light-dark(#5b6669,#a5b8b6);--sea:#0b5e63;--sea2:#084a4e;--sun:#ffcf3a;--pink:#ff4d6d;--ok:#1aa36f;--line:light-dark(#e6e1d3,#24403f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.ar{font-family:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;direction:rtl;text-align:center;font-size:clamp(24px,5vw,32px);line-height:2.3}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{background:var(--sun);color:#1d2326;font-weight:800;border-radius:16px;padding:12px 20px;min-height:48px;box-shadow:0 4px 0 #d9a400}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d9a400}
+.btn.pk{background:var(--pink);color:#fff;box-shadow:0 4px 0 #c22748}
+.btn.gh{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+header .wrap{padding-top:28px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;position:relative}
+header h1{font-size:clamp(34px,6vw,52px)}
+header h1 b{color:var(--sun)}
+header p{margin:6px 0 0;color:#cfe6e4}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--sea2);border-radius:16px;padding:8px 14px;min-width:92px}
+.chip b{display:block;font:800 26px/1.1 "Baloo 2",sans-serif;color:var(--sun)}
+.chip span{font-size:13px;color:#cfe6e4}
+.chip.who{background:var(--pink);text-align:start;min-height:44px;max-width:200px}
+.chip.who b{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.who span{color:#ffe3ea}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Petualangan <b id="hJuz">Juz 29</b></h1>
+      <p id="hSub">Latihan hafalan Al-Qur'an</p>
+    </div>
+    <div class="chips">
+      <button class="chip who" id="whoBtn" aria-label="Ganti nama"><b id="whoName">–</b><span>ganti nama</span></button>
+      <div class="chip"><b id="stHafal">0</b><span id="stHafalL">ayat dihafal</span></div>
+      <div class="chip"><b id="stStar">0</b><span>bintang</span></div>
+      <div class="chip"><b id="stDay">0</b><span>hari beruntun</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.jbar{background:var(--sea)}
+.jbar .wrap{padding-bottom:18px}
+.jbar h2{color:#fff;font-size:20px;margin:0 0 8px}
+.jlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.jc{background:var(--sea2);color:#fff;border-radius:16px;padding:10px 12px;text-align:start;min-height:72px;box-shadow:inset 0 0 0 2px transparent}
+.jc b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif}
+.jc span{display:block;font-size:13px;color:#cfe6e4;line-height:1.3;margin-top:2px}
+.jc i{display:block;height:6px;border-radius:3px;background:#ffffff26;margin-top:8px;overflow:hidden}
+.jc i u{display:block;height:100%;background:var(--pink)}
+.jc[aria-pressed=true]{background:var(--sun);color:#1d2326}
+.jc[aria-pressed=true] span{color:#3b3b2b}
+.jc:hover{box-shadow:inset 0 0 0 2px var(--sun)}
+@media(max-width:760px){.jlist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.jc{flex:none;width:150px;scroll-snap-align:start}}
+.node .rg{font-size:12px;color:#cfe6e4;line-height:1.1}
+.mapmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;text-align:center;padding:20px}
+</style>
+<section class="jbar"><div class="wrap"><h2>Pilih juz yang mau dihafal</h2><div class="jlist" id="jlist"></div></div></section>
+
+<style>
+.top{background:var(--sea);padding-bottom:28px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;aspect-ratio:480/600;max-width:620px;width:100%;margin:0 auto;background:radial-gradient(circle at 70% 10%,#137076,#0a4d51 70%);border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 3px #13747a}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-34px);display:flex;flex-direction:column;align-items:center;width:31%;text-align:center;color:#fff}
+.node .ring{width:68px;height:68px;border-radius:50%;padding:6px;background:conic-gradient(var(--pink) calc(var(--p)*1%),#ffffff33 0);transition:transform .15s}
+.node:hover .ring{transform:scale(1.07)}
+.node .ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:var(--sea);font:800 22px "Baloo 2",sans-serif;font-style:normal}
+.node.done .ring i{background:var(--sun);color:#1d2326}
+.node .nm{font-weight:800;font-size:14px;line-height:1.2;margin-top:6px;text-shadow:0 1px 2px #0006}
+.node .sr{font-size:13px;color:var(--sun);font-weight:800}
+.node.fin .ring{width:84px;height:84px;background:conic-gradient(var(--sun) calc(var(--p)*1%),#ffffff33 0)}
+.node.fin .ring i{background:var(--pink);color:#fff}
+.side{color:#fff}
+.side h2{font-size:28px;margin-bottom:12px}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.how li{background:var(--sea2);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.how li b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sun);color:#1d2326;font:800 20px "Baloo 2",sans-serif}
+.how li strong{display:block}
+.how li span{color:#cfe6e4;font-size:15px}
+.resume{margin-top:14px;background:var(--pink);border-radius:18px;padding:14px 16px;display:none}
+.resume.on{display:block}
+.resume button{margin-top:8px;background:#fff;color:var(--pink);font-weight:800;border-radius:12px;padding:8px 14px;min-height:44px}
+</style>
+<section class="top">
+  <div class="wrap">
+    <div class="map" id="map" aria-label="Peta surah"></div>
+    <aside class="side">
+      <h2>Cara bermain</h2>
+      <ol class="how">
+        <li><b>1</b><div><strong>Pilih juz, surah, lalu ayat</strong><span>Pilih juz di atas, ketuk pulau surah, lalu pilih ayatnya. Lingkaran merah muda menunjukkan berapa ayat yang sudah dihafal.</span></div></li>
+        <li><b>2</b><div><strong>Dengarkan, lalu hafalkan</strong><span>Simak murattal Syaikh Mishary Rashid Alafasy, lalu Tikrar: baca berulang sambil melihat, sebagian ditutup, tanpa melihat, lalu sambungkan.</span></div></li>
+        <li><b>3</b><div><strong>Setor bacaan dan uji dengan kuis</strong><span>Baca dengan suara dan lihat kata mana yang sudah benar, lalu main sambung ayat, lengkapi kata, susun ayat dan arti ayat. Kumpulkan 3 bintang!</span></div></li>
+        <li><b>4</b><div><strong>Murojaah tiap hari</strong><span>Ulangi hafalan lama, lalu taklukkan Ujian Juz di ujung peta.</span></div></li>
+      </ol>
+      <div class="resume" id="resume"><strong id="resumeTx"></strong><br><button id="resumeBtn">Lanjutkan</button></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.sec{padding:44px 0 8px}
+.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sec>.wrap>p{max-width:70ch;color:var(--mute);margin:0 0 20px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border-radius:22px;padding:20px;border:2px solid var(--line)}
+.card h3{font-size:24px;margin-bottom:4px}
+.card .tag{display:inline-block;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute)}
+.day{margin-top:16px;display:grid;gap:8px}
+.day div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center}
+.day span{font-weight:800}
+.day i{display:block;height:30px;border-radius:10px;font-style:normal;font-size:14px;font-weight:700;padding:5px 10px;color:#1d2326;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2>Metode guru tahfidz: Sabaq, Sabqi, Manzil</h2>
+    <p>Setiap hari ada tiga bagian. Hafalan baru tidak boleh mengalahkan murojaah, karena hafalan yang tidak diulang akan cepat lepas.</p>
+    <div class="trio">
+      <div class="card"><span class="tag" style="background:var(--sun);color:#1d2326">Sabaq</span><h3>Hafalan baru</h3><p>3–5 ayat per hari. Dengarkan bacaan guru atau murattal dulu, lalu hafalkan dengan Tikrar sampai bisa dibaca tanpa melihat 3 kali tanpa salah.</p></div>
+      <div class="card"><span class="tag" style="background:var(--pink);color:#fff">Sabqi</span><h3>Murojaah dekat</h3><p>Ulangi hafalan 7 hari terakhir setiap hari. Mode Sambung Ayat dan Susun Ayat cocok untuk mengecek urutan ayat.</p></div>
+      <div class="card"><span class="tag" style="background:var(--sea);color:#fff">Manzil</span><h3>Murojaah jauh</h3><p>Ulangi 1 surah lama yang sudah dihafal secara bergiliran. Mode Lengkapi Kata dan Ujian Juz membantu menemukan bagian yang mulai lupa.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Contoh jadwal 30 menit</h3>
+      <div class="day">
+        <div><span>5 menit</span><i style="width:17%;background:#cfe6e4">Dengar</i></div>
+        <div><span>12 menit</span><i style="width:40%;background:var(--sun)">Sabaq: Tikrar ayat baru</i></div>
+        <div><span>8 menit</span><i style="width:27%;background:#ffb3c1">Sabqi: kuis 7 hari terakhir</i></div>
+        <div><span>5 menit</span><i style="width:17%;background:#9fd3d6">Manzil</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plan-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:6px 16px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}
+.seg button[aria-pressed=true]{background:var(--sea);color:#fff;box-shadow:none}
+.big{font:800 clamp(36px,6vw,52px)/1 "Baloo 2",sans-serif;color:var(--pink)}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:15px}
+.bars i{display:block;height:22px;border-radius:8px;background:var(--sea);position:relative}
+.bars i u{position:absolute;inset:0 auto 0 0;background:var(--pink);border-radius:8px}
+.bars em{font-style:normal;color:var(--mute);text-align:end}
+@media(max-width:520px){.bars div{grid-template-columns:96px minmax(0,1fr) 60px;font-size:13px}}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2 id="planH">Rencana hafalan</h2>
+    <p>Pilih target ayat per hari. Merah muda menunjukkan ayat yang sudah dihafal di aplikasi ini.</p>
+    <div class="card">
+      <div class="plan-ctl"><strong>Target per hari:</strong><div class="seg" id="tgt"></div></div>
+      <p style="margin:0 0 16px"><span class="big" id="planDays">0</span> <strong>hari belajar</strong> untuk menyelesaikan <span id="planJ"></span> <span id="planWeeks" style="color:var(--mute)"></span></p>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:36px 0 48px;color:var(--mute);font-size:15px}
+.ftag{font:800 22px/1.2 "Baloo 2",sans-serif;color:var(--sea);margin:0 0 6px}
+:root[data-theme=dark] .ftag{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ftag{color:var(--sun)}}
+.fmsg{margin:0;max-width:62ch}
+</style>
+<footer><div class="wrap"><p class="ftag">Latihan di sini, sempurnakan bersama guru</p><p class="fmsg">Aplikasi ini teman murojaah di rumah. Bacaan terbaik tetap lahir dari talaqqi: setorkan hafalanmu kepada ustadz atau ustadzah supaya makhraj dan tajwidnya makin indah.</p></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;display:none}
+.ov.on{display:block}
+#sheet{background:#0008;overflow:auto;padding:16px}
+.sheet{max-width:640px;margin:4vh auto;background:var(--card);border-radius:26px;overflow:hidden}
+.sh-hd{background:var(--sea);color:#fff;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.sh-hd h2{font-size:34px}
+.sh-hd p{margin:4px 0 0;color:#cfe6e4}
+.sh-hd .ar{color:var(--sun);font-size:40px;line-height:1.3}
+.sh-bd{padding:18px 22px 24px}
+.sh-bd h3{font-size:18px;margin:14px 0 8px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mode{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 2px var(--line);min-height:64px}
+.mode:hover{box-shadow:inset 0 0 0 2px var(--sea)}
+.mode .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.mode strong{display:block;line-height:1.2}
+.mode span{font-size:14px;color:var(--mute);line-height:1.3;display:block}
+.mode .st{color:#e0a800;font-size:16px;letter-spacing:1px;white-space:nowrap}
+.ahint{margin:10px 0 6px;font-size:14px;color:var(--mute)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.agrid button{min-height:44px;border-radius:12px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line);position:relative}
+.agrid button.h::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ok)}
+.agrid button[aria-pressed=true]{background:var(--sea);color:#fff;box-shadow:none}
+.agrid button.anc{background:var(--pink);color:#fff}
+.asel{margin:8px 0 0;font-weight:800}
+.asel span{font-weight:400;color:var(--mute);font-size:14px}
+.x{width:44px;height:44px;border-radius:50%;background:#ffffff22;color:#fff;font-size:24px;line-height:1}
+</style>
+<div class="ov" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="sheet">
+    <div class="sh-hd">
+      <div><h2 id="shName"></h2><p id="shSub"></p></div>
+      <div style="display:flex;gap:12px;align-items:center"><span class="ar" id="shAr"></span><button class="x" id="shClose" aria-label="Tutup">×</button></div>
+    </div>
+    <div class="sh-bd">
+      <h3>Pilih ayat</h3>
+      <div class="seg" id="parts"></div>
+      <p class="ahint">Atau ketuk nomor ayat: sekali untuk satu ayat, lalu ketuk ayat lain untuk memilih dari–sampai.</p>
+      <div class="agrid" id="agrid"></div>
+      <p class="asel" id="asel"></p>
+      <h3>Pilih latihan</h3>
+      <div class="modes" id="modes"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+#stage{background:var(--bg);overflow:auto}
+.st-top{position:sticky;top:0;z-index:2;background:var(--sea);color:#fff}
+.st-top .wrap{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding-top:10px;padding-bottom:10px;max-width:820px}
+.st-top h2{font-size:22px}
+.st-top small{display:block;color:#cfe6e4;font-size:13px}
+.st-top .cnt{font-weight:800;color:var(--sun)}
+.pbar{height:8px;background:var(--sea2)}
+.pbar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.st-body{max-width:820px;margin:0 auto;padding:22px 18px 60px}
+.q{background:var(--card);border-radius:24px;padding:20px;border:2px solid var(--line)}
+.q h3{font-size:24px;text-align:center}
+.q .hint{text-align:center;color:var(--mute);margin:4px 0 0;font-size:15px}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px dashed var(--pink);color:transparent}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{border-radius:18px;padding:10px 16px;box-shadow:inset 0 0 0 2px var(--line);background:var(--card);min-height:56px;text-align:center;transition:transform .1s}
+.opt:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--sea)}
+.opt .ar{font-size:clamp(20px,4.2vw,26px);line-height:2}
+.opt.ok{background:#d8f5e8;box-shadow:inset 0 0 0 3px var(--ok);color:#10362a}
+.opt.no{background:#ffe0e6;box-shadow:inset 0 0 0 3px var(--pink);color:#4a1020}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:20px;padding:16px;display:none}
+.fb.on{display:block}
+.fb.good{background:#d8f5e8;color:#10362a}
+.fb.bad{background:#ffe9ee;color:#4a1020}
+.fb h4{margin:0;font:800 22px "Baloo 2",sans-serif}
+.fb .ar{font-size:24px;line-height:2.1}
+.fb p{margin:4px 0}
+.mark{background:var(--sun);border-radius:8px;padding:0 4px;color:#1d2326}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.slot{min-height:76px;border-radius:18px;border:3px dashed var(--line);padding:8px;display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:center;align-items:center;margin-top:14px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:center;margin-top:12px}
+.tile{font-family:"Amiri Quran","Scheherazade New",serif;font-size:24px;line-height:1.9;background:var(--sun);color:#1d2326;border-radius:14px;padding:0 14px;min-height:48px;box-shadow:0 3px 0 #d9a400}
+.slot .tile{background:var(--sea);color:#fff;box-shadow:0 3px 0 var(--sea2)}
+.w{border-radius:8px;transition:background .15s}
+.w.hid{background:light-dark(#d9ecea,#1f4144);color:transparent;cursor:pointer}
+.w.hid.peek{color:#1d2326;background:#fff1b8}
+.arti{text-align:center;color:var(--mute);margin:6px 0 0}
+.stagebadge{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.counter{display:block;margin:18px auto 0;width:min(100%,360px);min-height:72px;font:800 24px "Baloo 2",sans-serif;border-radius:22px;background:var(--sun);color:#1d2326;box-shadow:0 6px 0 #d9a400}
+.counter:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a400}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pink)}
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.steps span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}
+.steps span.on{background:var(--sea);color:#fff;box-shadow:none}
+.steps span.dn{color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.res{text-align:center}
+.res .stars{font-size:64px;letter-spacing:6px;color:#e0a800;line-height:1.2}
+.res .stars s{color:var(--line);text-decoration:none}
+.res h3{font-size:36px}
+.lines .ar{margin:0}
+.lines .n{font-size:16px;color:var(--mute)}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:40;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.player{display:flex;gap:14px;justify-content:center;align-items:center}
+.pbtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}
+.pbtn.big{width:76px;height:76px;background:var(--sea);color:#fff;box-shadow:0 5px 0 var(--sea2)}
+.ctl{align-items:center;font-size:14px;color:var(--mute);gap:8px 10px}
+.ctl .seg button{min-height:40px;padding:4px 12px;color:var(--ink)}
+.alist{display:grid;gap:8px;margin-top:14px}
+.arow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;text-align:start;background:var(--card);border-radius:18px;padding:6px 14px;box-shadow:inset 0 0 0 2px var(--line)}
+.arow .num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--line);font-weight:800;font-size:14px}
+.arow .ar{font-size:clamp(20px,4.4vw,27px);line-height:2.1}
+.arow .arti{grid-column:2;margin:0 0 6px;text-align:start;font-size:15px}
+.arow.on{box-shadow:inset 0 0 0 3px var(--sun);background:light-dark(#fff8dc,#22391f)}
+.arow.on .num{background:var(--sun);color:#1d2326}
+.mic{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;width:min(100%,360px);min-height:72px;font:800 22px "Baloo 2",sans-serif;border-radius:22px;background:var(--sea);color:#fff;box-shadow:0 6px 0 var(--sea2)}
+.mic.rec{background:var(--pink);box-shadow:0 6px 0 #c22748;animation:pulse 1.2s ease-in-out infinite}
+.mic:disabled{opacity:.5;cursor:default}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.live{min-height:56px;margin:14px 0 0;padding:10px 14px;border-radius:16px;background:light-dark(#eef6f5,#0e2224);font-family:"Amiri Quran","Scheherazade New",serif;font-size:22px;line-height:1.9;direction:rtl;text-align:center;color:var(--mute)}
+.w.g{background:#c9f0dc;color:#0d3b28}
+.w.y{background:#ffeaa3;color:#4a3800}
+.w.r{background:#ffd0da;color:#5a0d1f;text-decoration:underline wavy #ff4d6d}
+.w.m{color:#c22748;text-decoration:line-through}
+.score{font:800 56px/1 "Baloo 2",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;color:var(--mute);margin-top:6px}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:14px 0 0}
+.sumlist{display:grid;gap:6px;margin:16px 0 0;text-align:start}
+.sumlist div{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px}
+.sumlist i{display:block;height:16px;border-radius:6px;background:var(--line);overflow:hidden}
+.sumlist i u{display:block;height:100%}
+</style>
+<div class="ov" id="stage">
+  <div class="st-top">
+    <div class="wrap">
+      <button class="x" id="stClose" aria-label="Kembali ke peta">×</button>
+      <div><h2 id="stTitle"></h2><small id="stSub"></small></div>
+      <span class="cnt" id="stCnt"></span>
+    </div>
+    <div class="pbar"><i id="stBar"></i></div>
+  </div>
+  <div class="st-body" id="stBody"></div>
+</div>
+
+<style>
+#welcome{background:var(--sea);overflow:auto;z-index:30;color:#fff}
+.wl{max-width:620px;margin:0 auto;padding:clamp(28px,8vh,72px) 18px 40px}
+.wl h1{font-size:clamp(38px,8vw,54px)}
+.wl h1 b{color:var(--sun)}
+.wl>p{color:#cfe6e4;margin:8px 0 20px;font-size:18px}
+.wart{display:block;width:100%;max-width:340px;margin:0 auto 18px}
+.plist{display:grid;gap:10px}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.pgo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:var(--sea2);border-radius:20px;padding:12px 14px;min-height:72px;color:#fff;box-shadow:inset 0 0 0 2px transparent}
+.pgo:hover{box-shadow:inset 0 0 0 2px var(--sun)}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 24px "Baloo 2",sans-serif;color:#1d2326}
+.pgo strong{display:block;font-size:19px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgo small{display:block;color:#cfe6e4;font-size:14px;line-height:1.35}
+.pdel{border-radius:16px;min-width:52px;padding:0 10px;color:#cfe6e4;box-shadow:inset 0 0 0 2px #ffffff33;font-weight:800;font-size:14px}
+.pdel.sure{background:var(--pink);color:#fff;box-shadow:none}
+.padd{margin-top:22px;background:var(--sea2);border-radius:20px;padding:16px}
+.padd label{font-weight:800;display:block;margin-bottom:8px}
+.padd div{display:flex;gap:8px;flex-wrap:wrap}
+.padd input{flex:1 1 180px;min-height:52px;border-radius:14px;border:0;padding:0 16px;font:inherit;font-size:18px;color:#1d2326;background:#fff}
+.padd input:focus-visible{outline:3px solid var(--sun)}
+.perr{color:var(--sun);font-weight:800;margin:8px 0 0;min-height:1em}
+.pnote{color:#9fc9c6;font-size:14px;margin-top:16px}
+#greet{background:#062f32d9;z-index:31;overflow:auto;padding:16px}
+.gcard{max-width:520px;margin:8vh auto;background:var(--card);border-radius:28px;padding:28px 22px;text-align:center;border-top:10px solid var(--sun)}
+.gsalam{font-size:clamp(26px,6vw,34px);line-height:1.9;color:var(--sea)}
+:root[data-theme=dark] .gsalam{color:var(--sun)}
+.glat{margin:0;color:var(--mute);font-weight:700}
+.gcard h2{font-size:clamp(34px,7vw,46px);color:var(--pink);margin:4px 0 14px}
+#gLast{font-size:18px;margin:0 0 10px}
+#gLast b{color:var(--sea)}
+:root[data-theme=dark] #gLast b{color:var(--sun)}
+.gsem{font:800 22px/1.3 "Baloo 2",sans-serif;margin:0}
+</style>
+<div class="ov on" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="wl">
+    <svg class="wart" viewBox="0 0 340 120" aria-hidden="true"><path d="M0 120V96Q85 70 170 88T340 84V120Z" fill="#084a4e"/><g fill="#0d6b70"><rect x="120" y="58" width="100" height="44"/><path d="M128 60q42-60 84 0z"/><rect x="98" y="30" width="12" height="72"/><path d="M98 30l6-16 6 16z"/><rect x="230" y="30" width="12" height="72"/><path d="M230 30l6-16 6 16z"/></g><path d="M282 22a16 16 0 1 0 16 22a12 12 0 1 1 -16 -22z" fill="#ffcf3a"/><g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="2"/><circle cx="70" cy="60" r="1.5"/><circle cx="260" cy="70" r="1.5"/><circle cx="20" cy="70" r="1.2"/><circle cx="320" cy="20" r="1.5"/></g><rect x="160" y="80" width="20" height="22" rx="10" fill="#ffcf3a"/></svg>
+    <h1 id="wTitle">Petualangan <b>Tahfidz</b></h1>
+    <p>Siapa yang mau menghafal hari ini?</p>
+    <div class="plist" id="plist"></div>
+    <form class="padd" id="padd">
+      <label for="pname" id="plabel">Tulis namamu untuk mulai</label>
+      <div><input id="pname" maxlength="24" autocomplete="off" placeholder="Contoh: Aisyah"><button class="btn" type="submit">Masuk</button></div>
+      <p class="perr" id="perr"></p>
+    </form>
+    <p class="pnote">Setiap nama punya catatan hafalan sendiri, jadi satu HP bisa dipakai bergantian oleh kakak, adik, ayah dan ibu. Catatan tersimpan di HP atau browser ini saja.</p>
+  </div>
+</div>
+<div class="ov" id="greet" role="dialog" aria-modal="true" aria-labelledby="gName">
+  <div class="gcard">
+    <p class="ar gsalam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+    <p class="glat">Assalamu'alaikum warahmatullahi wabarakatuh,</p>
+    <h2 id="gName"></h2>
+    <p id="gLast"></p>
+    <p class="gsem">Semangat ya menjadi hafidz Qur'an!</p>
+    <div class="row"><button class="btn pk" id="gGo">Lanjutkan setoran</button><button class="btn gh" id="gClose">Pilih juz sendiri</button></div>
+  </div>
+</div>
+
+<script id="meta" type="application/json">{"1":[[1,"Al-Fatihah","الفاتحة",1,7,7],[2,"Al-Baqarah","البقرة",1,141,286]],"2":[[2,"Al-Baqarah","البقرة",142,252,286]],"3":[[2,"Al-Baqarah","البقرة",253,286,286],[3,"Ali 'Imran","آل عمران",1,92,200]],"4":[[3,"Ali 'Imran","آل عمران",93,200,200],[4,"An-Nisa'","النساء",1,23,176]],"5":[[4,"An-Nisa'","النساء",24,147,176]],"25":[[41,"Fussilat","فصلت",47,54,54],[42,"Asy-Syura","الشورى",1,53,53],[43,"Az-Zukhruf","الزخرف",1,89,89],[44,"Ad-Dukhan","الدخان",1,59,59],[45,"Al-Jasiyah","الجاثية",1,37,37]],"26":[[46,"Al-Ahqaf","الأحقاف",1,35,35],[47,"Muhammad","محمد",1,38,38],[48,"Al-Fath","الفتح",1,29,29],[49,"Al-Hujurat","الحجرات",1,18,18],[50,"Qaf","ق",1,45,45],[51,"Az-Zariyat","الذاريات",1,30,60]],"27":[[51,"Az-Zariyat","الذاريات",31,60,60],[52,"At-Tur","الطور",1,49,49],[53,"An-Najm","النجم",1,62,62],[54,"Al-Qamar","القمر",1,55,55],[55,"Ar-Rahman","الرحمن",1,78,78],[56,"Al-Waqi'ah","الواقعة",1,96,96],[57,"Al-Hadid","الحديد",1,29,29]],"28":[[58,"Al-Mujadilah","المجادلة",1,22,22],[59,"Al-Hasyr","الحشر",1,24,24],[60,"Al-Mumtahanah","الممتحنة",1,13,13],[61,"As-Saff","الصف",1,14,14],[62,"Al-Jumu'ah","الجمعة",1,11,11],[63,"Al-Munafiqun","المنافقون",1,11,11],[64,"At-Tagabun","التغابن",1,18,18],[65,"At-Talaq","الطلاق",1,12,12],[66,"At-Tahrim","التحريم",1,12,12]],"29":[[67,"Al-Mulk","الملك",1,30,30],[68,"Al-Qalam","القلم",1,52,52],[69,"Al-Haqqah","الحاقة",1,52,52],[70,"Al-Ma'arij","المعارج",1,44,44],[71,"Nuh","نوح",1,28,28],[72,"Al-Jinn","الجن",1,28,28],[73,"Al-Muzzammil","المزمل",1,20,20],[74,"Al-Muddassir","المدثر",1,56,56],[75,"Al-Qiyamah","القيامة",1,40,40],[76,"Al-Insan","الانسان",1,31,31],[77,"Al-Mursalat","المرسلات",1,50,50]],"30":[[78,"An-Naba'","النبإ",1,40,40],[79,"An-Nazi'at","النازعات",1,46,46],[80,"'Abasa","عبس",1,42,42],[81,"At-Takwir","التكوير",1,29,29],[82,"Al-Infitar","الإنفطار",1,19,19],[83,"Al-Mutaffifin","المطففين",1,36,36],[84,"Al-Insyiqaq","الإنشقاق",1,25,25],[85,"Al-Buruj","البروج",1,22,22],[86,"At-Tariq","الطارق",1,17,17],[87,"Al-A'la","الأعلى",1,19,19],[88,"Al-Gasyiyah","الغاشية",1,26,26],[89,"Al-Fajr","الفجر",1,30,30],[90,"Al-Balad","البلد",1,20,20],[91,"Asy-Syams","الشمس",1,15,15],[92,"Al-Lail","الليل",1,21,21],[93,"Ad-Duha","الضحى",1,11,11],[94,"Asy-Syarh","الشرح",1,8,8],[95,"At-Tin","التين",1,8,8],[96,"Al-'Alaq","العلق",1,19,19],[97,"Al-Qadr","القدر",1,5,5],[98,"Al-Bayyinah","البينة",1,8,8],[99,"Az-Zalzalah","الزلزلة",1,8,8],[100,"Al-'Adiyat","العاديات",1,11,11],[101,"Al-Qari'ah","القارعة",1,11,11],[102,"At-Takasur","التكاثر",1,8,8],[103,"Al-'Asr","العصر",1,3,3],[104,"Al-Humazah","الهمزة",1,9,9],[105,"Al-Fil","الفيل",1,5,5],[106,"Quraisy","قريش",1,4,4],[107,"Al-Ma'un","الماعون",1,7,7],[108,"Al-Kausar","الكوثر",1,3,3],[109,"Al-Kafirun","الكافرون",1,6,6],[110,"An-Nasr","النصر",1,3,3],[111,"Al-Lahab","المسد",1,5,5],[112,"Al-Ikhlas","الإخلاص",1,4,4],[113,"Al-Falaq","الفلق",1,5,5],[114,"An-Nas","الناس",1,6,6]]}</script>
+<script>
+{
+const JMETA = JSON.parse(document.getElementById('meta').textContent); // {juz: [[surah, nama, arab, dari, sampai, jumlahAyatSurah]]}
+const JORDER = [30, 29, 28, 27, 26, 25, 1, 2, 3, 4, 5];
+let JZ = 29, D = [], S = {}, V = {}, ALL = [], TOTAL = 0, TM = {};
+const CACHE = {};
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = t => t.replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, '');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const words = t => t.split(' ').filter(Boolean);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+/* repeated ayat texts inside a surah (e.g. Al-Mursalat refrain) */
+let dupe = {}, WORDBANK = [];
+const isUniq = v => dupe[v.s][norm(v.ar)] === 1;
+function useJuz(j, raw) {
+  JZ = j; D = raw; S = {}; V = {}; TM = {}; dupe = {}; WORDBANK = [];
+  D.forEach(s => {
+    s.hi = s.lo + s.v.length - 1; S[s.n] = s; TM[s.n] = s.t;
+    const arr = []; arr.length = s.lo - 1;
+    s.v.forEach((x, k) => arr.push({ s: s.n, i: s.lo + k, ar: x[0], id: x[1] }));
+    V[s.n] = arr;
+    const c = {}; s.v.forEach(x => { const k = norm(x[0]); c[k] = (c[k] || 0) + 1; }); dupe[s.n] = c;
+  });
+  ALL = D.flatMap(s => V[s.n].filter(Boolean)); TOTAL = ALL.length;
+  const seen = new Set(); ALL.forEach(v => words(v.ar).forEach(w => { const n = norm(w); if (n.length >= 3 && !seen.has(n)) { seen.add(n); WORDBANK.push(w); } }));
+}
+async function loadJuz(j) {
+  if (!CACHE[j]) {
+    const r = await fetch(`data/j${j}.json`);
+    if (!r.ok) throw new Error('gagal memuat');
+    CACHE[j] = await r.json();
+  }
+  return CACHE[j];
+}
+
+/* ---------- progress ---------- */
+const OLDKEY = 'juz29-progress-v1', PKEY = 'tahfidz-profiles-v1';
+const blank = () => ({ stars: {}, hafal: {}, days: [], last: null, target: 5, lastSetor: null });
+const LS = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let P = blank(), WHO = null, PROFILES = LS.get(PKEY) || [], SID = Date.now();
+const STORE = {}; // cadangan bila localStorage tidak tersedia
+const profData = id => LS.get('tahfidz-p-' + id) || STORE[id] || null;
+function useProfile(id) { WHO = id; P = Object.assign(blank(), profData(id) || {}); }
+function addProfile(name) {
+  const id = 'p' + Date.now().toString(36);
+  const first = !PROFILES.length;
+  PROFILES.push({ id, name }); LS.set(PKEY, PROFILES);
+  if (first) { const old = LS.get(OLDKEY); if (old) { LS.set('tahfidz-p-' + id, old); STORE[id] = old; } }
+  return id;
+}
+function delProfile(id) { PROFILES = PROFILES.filter(p => p.id !== id); LS.set(PKEY, PROFILES); LS.del('tahfidz-p-' + id); delete STORE[id]; }
+const save = () => { if (!WHO) return; STORE[WHO] = P; LS.set('tahfidz-p-' + WHO, P); };
+window.claude?.hot?.snapshot?.(() => ({ P, WHO, PROFILES, STORE }));
+const isHafal = (s, i) => !!(P.hafal[s] && P.hafal[s][i]);
+const setHafal = (s, i) => {
+  (P.hafal[s] = P.hafal[s] || {})[i] = 1;
+  const L = P.lastSetor;
+  if (L && L.sid === SID && L.s === s && L.j === JZ) { L.a = Math.min(L.a, i); L.b = Math.max(L.b, i); L.t = Date.now(); }
+  else P.lastSetor = { sid: SID, j: JZ, s, nm: S[s] ? S[s].nm : '', a: i, b: i, t: Date.now() };
+};
+const hafalIn = (s, lo, hi) => { const h = P.hafal[s] || {}; let c = 0; for (const k in h) if (+k >= lo && +k <= hi) c++; return c; };
+const metaOf = (j, s) => (JMETA[j] || []).find(m => m[0] === s);
+const juzTotal = j => JMETA[j].reduce((a, m) => a + m[4] - m[3] + 1, 0);
+const juzHafal = j => JMETA[j].reduce((a, m) => a + hafalIn(m[0], m[3], m[4]), 0);
+const hafalCount = s => s ? hafalIn(s, metaOf(JZ, s)[3], metaOf(JZ, s)[4]) : juzHafal(JZ);
+const cnt = s => S[s].hi - S[s].lo + 1;
+const ujKey = () => JZ === 29 ? 'ujian' : 'ujian' + JZ;
+const starsOf = s => Object.entries(P.stars).filter(([k]) => {
+  if (s === 'juz') return k.startsWith(ujKey() + '|') || JMETA[JZ].some(m => inPortion(k, m));
+  if (s === 'ujian') return k.startsWith(ujKey() + '|');
+  if (s == null) return true;
+  const m = metaOf(JZ, s); return m && inPortion(k, m);
+}).reduce((a, [, v]) => a + v, 0);
+function inPortion(k, m) {
+  const [ss, part] = k.split('|'); if (+ss !== m[0]) return false;
+  if (part === 'all') return true;
+  const [a, b] = part.split('-').map(Number); return b >= m[3] && a <= m[4];
+}
+const markDay = () => { const t = today(); if (!P.days.includes(t)) P.days.push(t); P.days = P.days.slice(-400); };
+const streak = () => {
+  const set = new Set(P.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate() - 1);
+  for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (!set.has(k)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+};
+
+/* ---------- sound ---------- */
+let AC = null;
+const beep = (good) => {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = good ? [660, 880, 1175] : [300, 220];
+    notes.forEach((f, k) => {
+      const o = AC.createOscillator(), g = AC.createGain(); const t = AC.currentTime + k * 0.09;
+      o.type = good ? 'triangle' : 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 0.25);
+    });
+  } catch (e) {}
+};
+const tick = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = 520; g.gain.value = 0.06; o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + 0.05); } catch (e) {} };
+const confetti = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = ['#ffcf3a', '#ff4d6d', '#0b5e63', '#1aa36f', '#fff'];
+  for (let i = 0; i < 70; i++) { const d = document.createElement('i'); d.className = 'conf'; d.style.left = Math.random() * 100 + 'vw'; d.style.background = pick(c); d.style.animationDelay = Math.random() * 0.8 + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 3400); }
+};
+
+/* ---------- map ---------- */
+let NODES = [];
+const pos = k => { const r = Math.floor(k / 3), c = k % 3; const col = r % 2 ? 2 - c : c; return { x: [86, 240, 394][col], y: 82 + r * 138 }; };
+function drawMap() {
+  drawJuzBar();
+  if (!D.length) return;
+  NODES = [...D.map(s => s.n), 'ujian'];
+  const rows = Math.ceil(NODES.length / 3), H = Math.max(300, 82 + (rows - 1) * 138 + 118);
+  $('map').style.aspectRatio = `480/${H}`;
+  const pts = NODES.map((_, k) => pos(k));
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; d += a.y === b.y ? ` Q${(a.x + b.x) / 2} ${a.y - 26} ${b.x} ${b.y}` : ` C${a.x + (a.x > 240 ? 70 : -70)} ${a.y} ${b.x + (b.x > 240 ? 70 : -70)} ${b.y} ${b.x} ${b.y}`; }
+  const stars = Array.from({ length: Math.round(H / 24) }, (_, i) => { const x = (i * 97) % 470 + 6, y = (i * 61) % (H - 10) + 6, r = i % 3 ? 1.4 : 2.4; return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${i % 2 ? .5 : .8}"/>`; }).join('');
+  const svg = `<svg viewBox="0 0 480 ${H}" preserveAspectRatio="none" aria-hidden="true">${stars}
+    <path d="M418 34a22 22 0 1 0 22 30a17 17 0 1 1 -22 -30z" fill="#ffcf3a"/>
+    <g fill="#08464a"><path d="M0 ${H}V${H - 40}Q120 ${H - 80} 240 ${H - 52}T480 ${H - 60}V${H}Z"/></g>
+    <path d="${d}" fill="none" stroke="#ffcf3a" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity=".9"/></svg>`;
+  const btns = NODES.map((n, k) => {
+    const p = pos(k);
+    const st = `left:${p.x / 4.8}%;top:${p.y / H * 100}%`;
+    if (n === 'ujian') {
+      const pct = Math.round(hafalCount() / TOTAL * 100);
+      return `<button class="node fin" style="${st};--p:${pct}" data-n="ujian"><span class="ring"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z"/></svg></i></span><span class="nm">Ujian Juz ${JZ}</span><span class="sr">★ ${starsOf('ujian')}</span></button>`;
+    }
+    const s = S[n], pct = Math.round(hafalCount(n) / cnt(n) * 100), part = s.lo > 1 || s.hi < s.len;
+    return `<button class="node${pct >= 100 ? ' done' : ''}" style="${st};--p:${pct}" data-n="${n}" aria-label="${esc(s.nm)}, ${pct}% dihafal"><span class="ring"><i>${n}</i></span><span class="nm">${esc(s.nm)}</span>${part ? `<span class="rg">ayat ${s.lo}–${s.hi}</span>` : ''}<span class="sr">★ ${starsOf(n)}</span></button>`;
+  }).join('');
+  $('map').innerHTML = svg + btns;
+  $('stHafal').textContent = hafalCount();
+  $('stStar').textContent = starsOf('juz');
+  $('stDay').textContent = streak();
+  $('resume').classList.remove('on');
+  if (P.last && (P.last.j || 29) === JZ && (S[P.last.s] || P.last.s === 'ujian')) {
+    const L = P.last; const nm = L.s === 'ujian' ? `Ujian Juz ${JZ}` : S[L.s].nm;
+    $('resumeTx').textContent = `Terakhir: ${MODES[L.m]?.t || ''} · ${nm}${L.a ? ` ayat ${L.a}–${L.b}` : ''}`;
+    $('resume').classList.add('on');
+  }
+  drawPlan();
+}
+
+/* ---------- plan ---------- */
+function drawPlan() {
+  $('tgt').innerHTML = [3, 5, 7, 10].map(n => `<button aria-pressed="${P.target === n}" data-t="${n}">${n} ayat</button>`).join('');
+  $('planH').textContent = `Rencana hafalan Juz ${JZ}`;
+  $('planJ').textContent = `Juz ${JZ}`;
+  const days = D.reduce((a, s) => a + Math.ceil(cnt(s.n) / P.target), 0);
+  $('planDays').textContent = days;
+  $('planWeeks').textContent = `(± ${Math.ceil(days / 5)} minggu jika belajar 5 hari seminggu)`;
+  const max = Math.max(...D.map(s => cnt(s.n)));
+  $('bars').innerHTML = D.map(s => `<div><strong>${esc(s.nm)}</strong><i style="width:${cnt(s.n) / max * 100}%" title="${cnt(s.n)} ayat"><u style="width:${hafalCount(s.n) / cnt(s.n) * 100}%"></u></i><em>${Math.ceil(cnt(s.n) / P.target)} hari</em></div>`).join('');
+}
+$('tgt').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; P.target = +b.dataset.t; save(); drawPlan(); });
+
+/* ---------- surah sheet ---------- */
+const MODES = {
+  dengar: { t: 'Dengarkan', d: 'Simak murattal ayat demi ayat, bisa diulang.', c: '#2a7de1', i: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#fff" stroke-width="2" fill="none"/>' },
+  setor: { t: 'Setor Bacaan', d: 'Baca dengan suara, lalu bacaanmu dinilai.', c: '#c2410c', i: '<rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2.2" fill="none"/>' },
+  tikrar: { t: 'Hafalan Baru (Tikrar)', d: 'Baca berulang, tutup sebagian, tutup semua, lalu sambungkan.', c: '#0b5e63', i: '<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6" stroke="#fff" stroke-width="2.4" fill="none"/>' },
+  sambung: { t: 'Sambung Ayat', d: 'Lanjutkan dengan ayat berikutnya.', c: '#ff4d6d', i: '<path d="M4 12h12M12 6l6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none"/>' },
+  lengkapi: { t: 'Lengkapi Kata', d: 'Temukan kata yang hilang.', c: '#e0a800', i: '<rect x="3" y="9" width="7" height="6" rx="1.5" fill="#fff"/><path d="M13 16h8" stroke="#fff" stroke-width="2.6"/>' },
+  susun: { t: 'Susun Ayat', d: 'Urutkan potongan kata menjadi ayat.', c: '#1aa36f', i: '<rect x="3" y="4" width="8" height="7" rx="2" fill="#fff"/><rect x="13" y="13" width="8" height="7" rx="2" fill="#fff"/><rect x="13" y="4" width="8" height="7" rx="2" fill="#fff" opacity=".5"/>' },
+  arti: { t: 'Arti Ayat', d: 'Pilih terjemahan yang tepat.', c: '#7a5af5', i: '<path d="M4 5h16v11H9l-5 4z" fill="#fff"/>' },
+  ujian: { t: 'Ujian Juz', d: 'Campuran semua latihan + tebak surah.', c: '#ff4d6d', i: '' }
+};
+let SEL = { s: 67, a: 1, b: 30, anc: 0 };
+function partsOf(n) {
+  const lo = S[n].lo, hi = S[n].hi; const out = [{ k: 'all', a: lo, b: hi, l: `Semua (${lo}–${hi})` }];
+  for (let a = lo; a <= hi; a += 10) { let b = Math.min(a + 9, hi); if (hi - b > 0 && hi - b < 4) b = hi; out.push({ k: a + '-' + b, a, b, l: `${a}–${b}` }); if (b === hi) break; }
+  return out;
+}
+const keyOf = (s, a, b) => (a === 1 && b === S[s].len) ? 'all' : `${a}-${b}`;
+const partKey = () => keyOf(SEL.s, SEL.a, SEL.b);
+function openSheet(n) {
+  const s = S[n];
+  $('shName').textContent = s.nm;
+  $('shSub').textContent = `Surah ke-${n} · ${s.arti} · ${s.lo > 1 || s.hi < s.len ? `ayat ${s.lo}–${s.hi} di Juz ${JZ}` : `${s.len} ayat`} · ${hafalCount(n)} sudah dihafal`;
+  $('shAr').textContent = s.ar;
+  // default: bagian pertama yang belum hafal semua
+  const ps = partsOf(n); const p = ps.slice(1).find(p => { for (let i = p.a; i <= p.b; i++) if (!isHafal(n, i)) return true; return false; }) || ps[0];
+  SEL = { s: n, a: p.a, b: p.b, anc: 0 };
+  renderSheet();
+  $('sheet').classList.add('on');
+  $('shClose').focus();
+}
+function renderSheet() {
+  const n = SEL.s, key = partKey(), cnt = SEL.b - SEL.a + 1;
+  $('parts').innerHTML = partsOf(n).map(p => `<button aria-pressed="${p.a === SEL.a && p.b === SEL.b}" data-a="${p.a}" data-b="${p.b}">${p.l}</button>`).join('');
+  $('agrid').innerHTML = S[n].v.map((_, k) => { const i = S[n].lo + k; return `<button class="${isHafal(n, i) ? 'h' : ''}${SEL.anc === i ? ' anc' : ''}" aria-pressed="${i >= SEL.a && i <= SEL.b}" data-i="${i}" aria-label="Ayat ${i}${isHafal(n, i) ? ', sudah hafal' : ''}">${i}</button>`; }).join('');
+  $('asel').innerHTML = `Dipilih: ${cnt === 1 ? `ayat ${SEL.a}` : `ayat ${SEL.a}–${SEL.b}`} <span>(${cnt} ayat${SEL.anc ? ' · ketuk ayat lain untuk sampai ayat …' : ''})</span>`;
+  $('modes').innerHTML = ['dengar', 'tikrar', 'setor', 'sambung', 'lengkapi', 'susun', 'arti'].map(m => {
+    const best = P.stars[`${n}|${key}|${m}`] || 0;
+    const right = m === 'dengar' ? '<span class="st" style="color:var(--mute);font-size:14px;letter-spacing:0">Murattal</span>' : m === 'tikrar' ? `<span class="st" style="color:var(--mute);font-size:14px;letter-spacing:0">${rangeHafal()}</span>` : `<span class="st">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>`;
+    return `<button class="mode" data-m="${m}"><span class="ic" style="background:${MODES[m].c}"><svg width="24" height="24" viewBox="0 0 24 24">${MODES[m].i}</svg></span><span><strong>${MODES[m].t}</strong><span>${MODES[m].d}</span></span>${right}</button>`;
+  }).join('');
+}
+const rangeHafal = () => { let c = 0; for (let i = SEL.a; i <= SEL.b; i++) if (isHafal(SEL.s, i)) c++; return `${c}/${SEL.b - SEL.a + 1} hafal`; };
+$('parts').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; SEL.a = +b.dataset.a; SEL.b = +b.dataset.b; SEL.anc = 0; renderSheet(); });
+$('agrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i;
+  if (SEL.anc && i !== SEL.anc) { SEL.a = Math.min(i, SEL.anc); SEL.b = Math.max(i, SEL.anc); SEL.anc = 0; }
+  else { SEL.a = SEL.b = i; SEL.anc = SEL.anc === i ? 0 : i; }
+  renderSheet();
+});
+$('modes').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; closeSheet(); start(b.dataset.m, SEL.s, SEL.a, SEL.b, partKey()); });
+const closeSheet = () => $('sheet').classList.remove('on');
+$('shClose').addEventListener('click', closeSheet);
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+$('map').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; if (b.dataset.n === 'ujian') start('ujian', 'ujian'); else openSheet(+b.dataset.n); });
+$('resumeBtn').addEventListener('click', () => { const L = P.last; if (L) start(L.m, L.s, L.a, L.b, L.part); });
+
+/* ---------- stage shell ---------- */
+let RUN = null;
+function openStage(title, sub) { $('stTitle').textContent = title; $('stSub').textContent = sub; $('stCnt').textContent = ''; $('stBar').style.width = '0'; $('stage').classList.add('on'); $('stage').scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function closeStage() { stopAudio(); if (SR && SR.listening && DICT) { SR.stopping = true; DICT.stop().catch(() => {}); } SR = null; DG = null; RUN = null; $('stage').classList.remove('on'); document.body.style.overflow = ''; drawMap(); }
+$('stClose').addEventListener('click', closeStage);
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('greet').classList.contains('on')) { $('greet').classList.remove('on'); return; } if (e.key === 'Escape') { if ($('sheet').classList.contains('on')) closeSheet(); else if ($('stage').classList.contains('on')) closeStage(); } });
+
+function start(m, s, a, b, part) {
+  SID = Date.now();
+  P.last = { m, s, a, b, part, j: JZ }; save();
+  if (m === 'tikrar') return startTikrar(s, a, b);
+  if (m === 'dengar') return startDengar(s, a, b);
+  if (m === 'setor') return startSetor(s, a, b, part);
+  const pool = s === 'ujian' ? ALL : V[s].slice(a - 1, b);
+  const N = m === 'ujian' ? 15 : pool.length >= 4 ? 10 : 5;
+  const qs = buildQuiz(m, pool, N);
+  if (!qs.length) { openStage(MODES[m].t, ''); $('stBody').innerHTML = `<div class="q"><h3>Belum ada soal untuk bagian ini</h3><p class="hint">Coba pilih bagian ayat yang lebih panjang.</p></div>`; return; }
+  RUN = { m, s, a, b, part, qs, k: 0, score: 0 };
+  openStage(m === 'ujian' ? `Ujian Juz ${JZ}` : MODES[m].t, s === 'ujian' ? `Seluruh Juz ${JZ}` : `${S[s].nm} · ayat ${a}–${b}`);
+  showQ();
+}
+
+/* ---------- question generators ---------- */
+const trunc = (t, n) => { const w = words(t); return w.length > n ? w.slice(0, n - 1).join(' ') + ' …' : t; };
+const verseHtml = v => `<p class="ar">${esc(v.ar)} <span style="font-size:.7em">﴿${v.i}﴾</span></p>`;
+const label = v => `${S[v.s].nm} · ayat ${v.i}`;
+const G = {
+  sambung(pool) {
+    const c = pool.filter(v => v.i < S[v.s].hi && isUniq(v));
+    if (pool.length < 5 && pool[0].i > S[pool[0].s].lo) { const pv = V[pool[0].s][pool[0].i - 2]; if (isUniq(pv)) c.push(pv); }
+    if (!c.length) return null;
+    const v = pick(c), nx = V[v.s][v.i];
+    const shown = new Set([norm(trunc(nx.ar, 8))]);
+    const near = shuffle(V[v.s].filter(x => x !== v && x !== nx && norm(x.ar) !== norm(nx.ar))).sort((x, y) => Math.abs(x.i - nx.i) - Math.abs(y.i - nx.i)).slice(0, 10);
+    const ds = [];
+    for (const x of shuffle(near)) { const k = norm(trunc(x.ar, 8)); if (!shown.has(k)) { shown.add(k); ds.push(x); } if (ds.length === 3) break; }
+    return { key: 's' + v.s + v.i, kind: 'mc', title: 'Ayat selanjutnya adalah…', body: `<p class="hint">${label(v)}</p>${verseHtml(v)}`,
+      opts: shuffle([nx, ...ds].map(x => ({ h: `<span class="ar">${esc(trunc(x.ar, 8))}</span>`, ok: x === nx }))),
+      reveal: `<p>${label(nx)}</p>${verseHtml(nx)}<p>${esc(nx.id)}</p>` };
+  },
+  lengkapi(pool) {
+    const c = pool.filter(v => words(v.ar).some(w => norm(w).length >= 3));
+    if (!c.length) return null;
+    const v = pick(c), w = words(v.ar);
+    const idx = w.map((x, k) => k).filter(k => norm(w[k]).length >= 3);
+    const j = pick(idx), ans = w[j], an = norm(ans);
+    const used = new Set([an]); const ds = [];
+    for (const x of shuffle(WORDBANK)) { const n = norm(x); if (!used.has(n) && Math.abs(n.length - an.length) <= 2) { used.add(n); ds.push(x); } if (ds.length === 3) break; }
+    const body = w.map((x, k) => k === j ? `<span class="blank">${esc(x)}</span>` : esc(x)).join(' ');
+    const full = w.map((x, k) => k === j ? `<span class="mark">${esc(x)}</span>` : esc(x)).join(' ');
+    return { key: 'l' + v.s + v.i + j, kind: 'mc', title: 'Kata apa yang hilang?', body: `<p class="hint">${label(v)}</p><p class="ar">${body}</p>`,
+      opts: shuffle([ans, ...ds].map(x => ({ h: `<span class="ar">${esc(x)}</span>`, ok: x === ans }))), grid: true,
+      reveal: `<p class="ar">${full}</p><p>${esc(v.id)}</p>` };
+  },
+  susun(pool) {
+    let c = pool.filter(v => { const n = words(v.ar).length; return n >= 3 && n <= 8; });
+    if (!c.length) c = pool.filter(v => { const n = words(v.ar).length; return n >= 3 && n <= 14; });
+    if (!c.length) c = V[pool[0].s].filter(v => { if (!v) return false; const n = words(v.ar).length; return n >= 3 && n <= 8; });
+    if (!c.length) return null;
+    const v = pick(c); const w = words(v.ar);
+    let order = shuffle(w.map((_, k) => k)); let guard = 0;
+    while (order.every((x, k) => x === k) && guard++ < 5) order = shuffle(order);
+    return { key: 'u' + v.s + v.i, kind: 'susun', title: 'Susun kata menjadi ayat', body: `<p class="hint">${label(v)} · ketuk kata dari kanan ke kiri</p>`, w, order, v,
+      reveal: `${verseHtml(v)}<p>${esc(v.id)}</p>` };
+  },
+  arti(pool) {
+    const v = pick(pool);
+    const others = shuffle(V[v.s].filter(x => x.id !== v.id && norm(x.ar) !== norm(v.ar)));
+    const seen = new Set([v.id]); const ds = [];
+    for (const x of others) { if (!seen.has(x.id)) { seen.add(x.id); ds.push(x); } if (ds.length === 3) break; }
+    const cut = t => t.length > 130 ? t.slice(0, 127).replace(/\s\S*$/, '') + ' …' : t;
+    return { key: 'a' + v.s + v.i, kind: 'mc', title: 'Apa arti ayat ini?', body: `<p class="hint">${label(v)}</p>${verseHtml(v)}`,
+      opts: shuffle([v, ...ds].map(x => ({ h: esc(cut(x.id)), ok: x === v }))), reveal: `<p>${esc(v.id)}</p>` };
+  },
+  surah(pool) {
+    const v = pick(pool);
+    const ds = shuffle(D.filter(s => s.n !== v.s)).slice(0, 3);
+    return { key: 'h' + v.s + v.i, kind: 'mc', title: 'Ayat ini dari surah apa?', body: verseHtml(v),
+      opts: shuffle([S[v.s], ...ds].map(s => ({ h: `<strong>${esc(s.nm)}</strong> <span class="ar" style="font-size:22px">${esc(s.ar)}</span>`, ok: s.n === v.s }))), grid: true,
+      reveal: `<p>${label(v)}</p><p>${esc(v.id)}</p>` };
+  }
+};
+function buildQuiz(m, pool, N) {
+  const kinds = m === 'ujian' ? (D.length > 1 ? ['sambung', 'lengkapi', 'surah', 'susun', 'arti'] : ['sambung', 'lengkapi', 'susun', 'arti']) : [m];
+  const out = [], keys = new Set();
+  for (let t = 0; out.length < N && t < N * 12; t++) {
+    const g = G[kinds[out.length % kinds.length]](pool);
+    if (!g) { if (m !== 'ujian') break; continue; }
+    if (keys.has(g.key) && t < N * 8) continue;
+    keys.add(g.key); out.push(g);
+  }
+  return out;
+}
+
+/* ---------- quiz runner ---------- */
+function progress() { const r = RUN; $('stBar').style.width = (r.k / r.qs.length * 100) + '%'; $('stCnt').textContent = `${r.k + 1}/${r.qs.length} · ★ ${r.score}`; }
+function showQ() {
+  const r = RUN, q = r.qs[r.k]; progress();
+  let h = `<div class="q"><h3>${q.title}</h3>${q.body}`;
+  if (q.kind === 'mc') h += `<div class="opts" style="${q.grid ? 'grid-template-columns:repeat(auto-fit,minmax(150px,1fr))' : ''}">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${o.h}</button>`).join('')}</div>`;
+  else h += `<div class="slot" id="slot" aria-label="Jawaban"></div><div class="bank" id="bank">${q.order.map(k => `<button class="tile" data-w="${k}">${esc(q.w[k])}</button>`).join('')}</div><div class="row"><button class="btn gh" id="sReset">Ulang</button><button class="btn pk" id="sCheck" disabled>Periksa</button></div>`;
+  h += `<div class="fb" id="fb"></div></div>`;
+  $('stBody').innerHTML = h;
+  if (q.kind === 'mc') $('stBody').querySelector('.opts').addEventListener('click', onOpt);
+  else setupSusun(q);
+}
+function onOpt(e) {
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const q = RUN.qs[RUN.k]; const o = q.opts[+b.dataset.k];
+  document.querySelectorAll('.opt').forEach((x, k) => { x.disabled = true; if (q.opts[k].ok) x.classList.add('ok'); });
+  if (!o.ok) b.classList.add('no');
+  answer(o.ok);
+}
+function setupSusun(q) {
+  const placed = [];
+  const slot = $('slot'), bank = $('bank');
+  const sync = () => { $('sCheck').disabled = placed.length !== q.w.length; };
+  bank.addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t || q.done) return; tick(); placed.push(+t.dataset.w); slot.appendChild(t); sync(); });
+  slot.addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t || q.done) return; placed.splice(placed.indexOf(+t.dataset.w), 1); bank.appendChild(t); sync(); });
+  $('sReset').addEventListener('click', () => { if (q.done) return; [...slot.children].forEach(t => bank.appendChild(t)); placed.length = 0; sync(); });
+  $('sCheck').addEventListener('click', () => {
+    if (q.done) return; q.done = true;
+    const ok = placed.every((k, i) => norm(q.w[k]) === norm(q.w[i]));
+    slot.style.borderColor = ok ? 'var(--ok)' : 'var(--pink)'; slot.style.borderStyle = 'solid';
+    $('sCheck').disabled = true; $('sReset').disabled = true;
+    answer(ok);
+  });
+}
+const PRAISE = ['MasyaAllah, benar!', 'Barakallah, hebat!', 'Benar sekali!', 'Mantap, hafalanmu kuat!'];
+function answer(ok) {
+  const r = RUN, q = r.qs[r.k];
+  if (ok) r.score++;
+  beep(ok);
+  const fb = $('fb');
+  fb.className = 'fb on ' + (ok ? 'good' : 'bad');
+  fb.innerHTML = `<h4>${ok ? pick(PRAISE) : 'Belum tepat, yuk ingat lagi:'}</h4>${q.reveal}<div class="row"><button class="btn" id="next">${r.k + 1 < r.qs.length ? 'Lanjut' : 'Lihat hasil'}</button></div>`;
+  $('stCnt').textContent = `${r.k + 1}/${r.qs.length} · ★ ${r.score}`;
+  $('next').addEventListener('click', () => { r.k++; if (r.k < r.qs.length) { showQ(); $('stage').scrollTop = 0; } else result(); });
+  $('next').focus({ preventScroll: true });
+  fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function result() {
+  const r = RUN; const ratio = r.score / r.qs.length;
+  const st = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0;
+  const key = r.m === 'ujian' ? `${ujKey()}|all|ujian` : `${r.s}|${r.part}|${r.m}`;
+  if (st > (P.stars[key] || 0)) P.stars[key] = st;
+  markDay(); save();
+  $('stBar').style.width = '100%';
+  const msg = st === 3 ? 'Luar biasa! Hafalanmu kokoh.' : st === 2 ? 'Bagus! Sedikit lagi sempurna.' : st === 1 ? 'Lumayan, ulangi Tikrar lalu coba lagi.' : 'Tidak apa-apa, murojaah lagi ya.';
+  $('stBody').innerHTML = `<div class="q res"><div class="stars">${'★'.repeat(st)}<s>${'★'.repeat(3 - st)}</s></div><h3>${msg}</h3><p class="hint">Benar ${r.score} dari ${r.qs.length} soal</p>
+    <div class="row"><button class="btn" id="again">Main lagi</button>${r.m !== 'ujian' && st < 3 ? '<button class="btn pk" id="toTik">Ulangi dengan Tikrar</button>' : ''}<button class="btn gh" id="home">Ke peta</button></div></div>`;
+  if (st >= 2) confetti();
+  $('again').addEventListener('click', () => start(r.m, r.s, r.a, r.b, r.part));
+  $('home').addEventListener('click', closeStage);
+  $('toTik')?.addEventListener('click', () => start('tikrar', r.s, r.a, r.b, r.part));
+}
+
+/* ---------- tikrar ---------- */
+const STEPNAME = { lihat: 'Lihat', separuh: 'Separuh', tutup: 'Tanpa lihat', gabung: 'Gabung' };
+let REP = 5, SHOWARTI = false;
+function stepsFor(i, a) { const s = [{ t: 'lihat', n: REP }, { t: 'separuh', n: 3 }, { t: 'tutup', n: 3 }]; if (i > a) s.push({ t: 'gabung', n: 2 }); return s; }
+function startTikrar(s, a, b) {
+  RUN = { m: 'tikrar', s, a, b, i: a, st: 0, c: 0 };
+  // continue from first not-yet-memorised ayat in range
+  for (let i = a; i <= b; i++) if (!isHafal(s, i)) { RUN.i = i; break; }
+  openStage('Hafalan Baru (Tikrar)', `${S[s].nm} · ayat ${a}–${b}`);
+  showT();
+}
+function wordsHtml(v, mode) {
+  return words(v.ar).map((w, k) => { const hide = mode === 'tutup' || (mode === 'separuh' && k % 2 === 1); return `<span class="w${hide ? ' hid' : ''}">${esc(w)}</span>`; }).join(' ') + ` <span style="font-size:.7em">﴿${v.i}﴾</span>`;
+}
+function showT() {
+  const r = RUN, steps = stepsFor(r.i, r.a), step = steps[r.st];
+  const totalAyat = r.b - r.a + 1, doneAyat = r.i - r.a;
+  $('stBar').style.width = ((doneAyat + r.st / steps.length) / totalAyat * 100) + '%';
+  $('stCnt').textContent = `Ayat ${r.i}`;
+  const v = V[r.s][r.i - 1];
+  const tip = { lihat: 'Baca sambil melihat. Perhatikan harakat dan panjang pendeknya.', separuh: 'Sebagian kata ditutup. Ketuk kotak untuk mengintip jika lupa.', tutup: 'Semua kata ditutup. Baca dari ingatan, ketuk untuk mengintip.', gabung: `Sambungkan: baca ayat ${r.a} sampai ${r.i} tanpa melihat.` }[step.t];
+  let text;
+  if (step.t === 'gabung') text = `<div class="lines">${V[r.s].slice(r.a - 1, r.i).map(x => `<p class="ar">${wordsHtml(x, 'tutup')}</p>`).join('')}</div>`;
+  else text = `<p class="ar">${wordsHtml(v, step.t)}</p>${SHOWARTI ? `<p class="arti">${esc(v.id)}</p>` : ''}`;
+  $('stBody').innerHTML = `<div class="q" style="text-align:center">
+    <div class="steps">${steps.map((x, k) => `<span class="${k === r.st ? 'on' : k < r.st ? 'dn' : ''}">${STEPNAME[x.t]} ${x.n}×</span>`).join('')}</div>
+    <p class="hint">${tip}</p>
+    <div id="tText">${text}</div>
+    <button class="counter" id="cnt">Sudah baca ${r.c}/${step.n}</button>
+    <div class="dots">${Array.from({ length: step.n }, (_, k) => `<i class="${k < r.c ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="row">
+      <button class="btn gh" id="tPlay">Dengar contoh</button>
+      ${step.t !== 'lihat' ? '<button class="btn gh" id="peek">Intip semua</button>' : ''}
+      <button class="btn gh" id="tArti">${SHOWARTI ? 'Sembunyikan arti' : 'Tampilkan arti'}</button>
+      <button class="btn gh" id="tSkip">Lewati tahap</button>
+    </div>
+    <div class="row" style="align-items:center"><span style="color:var(--mute);font-size:14px">Ulangan tahap Lihat:</span><div class="seg" id="rep">${[3, 5, 10, 20].map(n => `<button aria-pressed="${REP === n}" data-r="${n}">${n}×</button>`).join('')}</div></div>
+  </div>`;
+  $('tText').addEventListener('click', e => { const w = e.target.closest('.w.hid'); if (w) w.classList.toggle('peek'); });
+  $('cnt').addEventListener('click', () => { stopAudio(); tick(); r.c++; if (r.c >= step.n) advanceT(); else showT(); });
+  $('peek')?.addEventListener('pointerdown', () => document.querySelectorAll('.w.hid').forEach(w => w.classList.add('peek')));
+  $('peek')?.addEventListener('click', () => setTimeout(() => document.querySelectorAll('.w.hid').forEach(w => w.classList.remove('peek')), 1800));
+  $('tArti').addEventListener('click', () => { SHOWARTI = !SHOWARTI; showT(); });
+  $('tPlay').addEventListener('click', () => { const l = []; for (let k = step.t === 'gabung' ? r.a : r.i; k <= r.i; k++) l.push(k); playSeq(r.s, l); });
+  $('tSkip').addEventListener('click', advanceT);
+  $('rep').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; REP = +b.dataset.r; showT(); });
+}
+function advanceT() {
+  const r = RUN; const steps = stepsFor(r.i, r.a);
+  r.c = 0; r.st++;
+  if (r.st >= steps.length) {
+    setHafal(r.s, r.i); markDay(); save(); beep(true);
+    r.st = 0; r.i++;
+    if (r.i > r.b) return doneT();
+  }
+  showT();
+}
+function doneT() {
+  const r = RUN; $('stBar').style.width = '100%'; $('stCnt').textContent = '';
+  confetti();
+  $('stBody').innerHTML = `<div class="q res"><div class="stars">★★★</div><h3>Alhamdulillah, setoran selesai!</h3><p class="hint">${S[r.s].nm} ayat ${r.a}–${r.b} sudah kamu hafalkan. Uji sekarang supaya makin kuat, lalu setorkan kepada ustadz/ustadzah.</p>
+  <div class="row"><button class="btn pk" id="toQ">Uji: Sambung Ayat</button><button class="btn" id="toU">Uji: Susun Ayat</button><button class="btn gh" id="home">Ke peta</button></div></div>`;
+  const part = keyOf(r.s, r.a, r.b);
+  $('toQ').addEventListener('click', () => start('sambung', r.s, r.a, r.b, part));
+  $('toU').addEventListener('click', () => start('susun', r.s, r.a, r.b, part));
+  $('home').addEventListener('click', closeStage);
+}
+
+/* ---------- audio (murattal) ---------- */
+const AU = new Audio(); AU.preload = 'none';
+let PL = null, RAF = 0;
+const SVG = {
+  play: '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  prev: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
+  next: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
+  mic: '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>'
+};
+const tIdx = (s, idx) => idx === 0 ? 0 : idx - S[s].lo + 1;
+const tS = (s, idx) => TM[s][tIdx(s, idx)], tE = (s, idx) => TM[s][tIdx(s, idx) + 1];
+function loadSurah(s) { const src = `audio/j${JZ}-s${s}.mp3`; if (!AU.src.endsWith(src)) { AU.src = src; AU.preload = 'auto'; AU.load(); } }
+function setT(t) {
+  if (AU.readyState >= 1) AU.currentTime = t;
+  else { AU.muted = true; AU.addEventListener('loadedmetadata', () => { AU.currentTime = t; AU.addEventListener('seeked', () => { AU.muted = false; }, { once: true }); }, { once: true }); }
+}
+function stopAudio() { cancelAnimationFrame(RAF); try { AU.pause(); } catch (e) {} AU.muted = false; PL = null; }
+function playSeq(s, list, opt = {}) {
+  stopAudio();
+  PL = { s, list, k: 0, r: 0, rep: opt.rep || 1, loop: !!opt.loop, onAyah: opt.onAyah || (() => {}), onEnd: opt.onEnd || (() => {}) };
+  loadSurah(s);
+  AU.playbackRate = opt.rate || 1;
+  setT(tS(s, list[0]));
+  const p = PL;
+  AU.play().then(() => { if (PL === p) { PL.onAyah(list[0], 0); RAF = requestAnimationFrame(audioTick); } }).catch(() => { if (PL === p) { const e = PL.onEnd; PL = null; e(true); } });
+}
+function audioTick() {
+  if (!PL) return;
+  const idx = PL.list[PL.k], end = tE(PL.s, idx);
+  if (AU.ended || (!AU.paused && !AU.muted && AU.currentTime >= end - 0.08)) {
+    const rep = idx === 0 ? 1 : PL.rep;
+    if (++PL.r < rep) { setT(tS(PL.s, idx)); PL.onAyah(idx, PL.r); }
+    else {
+      PL.r = 0; PL.k++;
+      if (PL.k >= PL.list.length) {
+        if (PL.loop) PL.k = 0;
+        else { AU.pause(); const e = PL.onEnd; PL = null; e(); return; }
+      }
+      const nx = PL.list[PL.k];
+      if (nx !== idx + 1 || AU.ended) setT(tS(PL.s, nx));
+      PL.onAyah(nx, 0);
+    }
+    if (AU.paused) AU.play().catch(() => {});
+  }
+  RAF = requestAnimationFrame(audioTick);
+}
+
+/* ---------- dengarkan ---------- */
+let DG = null;
+function startDengar(s, a, b) {
+  DG = { s, a, b, cur: a, rep: 1, loop: false, rate: 1, arti: false };
+  openStage('Dengarkan', `${S[s].nm} · ayat ${a}–${b} · Syaikh Mishary Rashid Alafasy`);
+  loadSurah(s);
+  renderDengar();
+}
+const segBtns = (id, vals, cur, fmt) => `<div class="seg" id="${id}">${vals.map(v => `<button aria-pressed="${v === cur}" data-v="${v}">${fmt(v)}</button>`).join('')}</div>`;
+const isPlaying = () => !!PL && !AU.paused;
+function renderDengar() {
+  const d = DG;
+  $('stBody').innerHTML = `<div class="q">
+    <div class="player">
+      <button class="pbtn" id="pPrev" aria-label="Ayat sebelumnya">${SVG.prev}</button>
+      <button class="pbtn big" id="pPlay" aria-label="Putar atau jeda">${isPlaying() ? SVG.pause : SVG.play}</button>
+      <button class="pbtn" id="pNext" aria-label="Ayat berikutnya">${SVG.next}</button>
+    </div>
+    <div class="row ctl"><span>Ulang tiap ayat</span>${segBtns('pRep', [1, 3, 5, 10], d.rep, v => v + '×')}</div>
+    <div class="row ctl"><span>Ulang semua</span>${segBtns('pLoop', ['tidak', 'ya'], d.loop ? 'ya' : 'tidak', v => v === 'ya' ? 'Ya' : 'Tidak')}<span>Kecepatan</span>${segBtns('pRate', [0.75, 1], d.rate, v => v + '×')}</div>
+    <div class="row"><button class="btn gh" id="pArti">${d.arti ? 'Sembunyikan arti' : 'Tampilkan arti'}</button></div>
+    <p class="note">Dengarkan sambil melihat teks, lalu tirukan bacaan qari ayat demi ayat. Ketuk ayat untuk mulai dari ayat itu.</p>
+  </div>
+  <div class="alist" id="alist">${V[d.s].slice(d.a - 1, d.b).map(v => `<button class="arow${v.i === d.cur ? ' on' : ''}" data-i="${v.i}"><span class="num">${v.i}</span><span class="ar">${esc(v.ar)}</span>${d.arti ? `<span class="arti">${esc(v.id)}</span>` : ''}</button>`).join('')}</div>`;
+  dgMark(d.cur, false);
+  $('pPlay').addEventListener('click', () => { if (isPlaying()) { AU.pause(); dgBtn(); } else if (PL) { AU.play().then(dgBtn).catch(() => {}); } else dgPlay(d.cur); });
+  $('pPrev').addEventListener('click', () => dgGo(Math.max(d.a, d.cur - 1)));
+  $('pNext').addEventListener('click', () => dgGo(Math.min(d.b, d.cur + 1)));
+  $('pRep').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; d.rep = +b.dataset.v; if (PL) PL.rep = d.rep; segSel('pRep', b); });
+  $('pLoop').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; d.loop = b.dataset.v === 'ya'; if (PL) PL.loop = d.loop; segSel('pLoop', b); });
+  $('pRate').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; d.rate = +b.dataset.v; AU.playbackRate = d.rate; segSel('pRate', b); });
+  $('pArti').addEventListener('click', () => { d.arti = !d.arti; renderDengar(); });
+  $('alist').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) dgPlay(+b.dataset.i); });
+}
+const segSel = (id, b) => $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+function dgBtn() { const b = $('pPlay'); if (b) b.innerHTML = isPlaying() ? SVG.pause : SVG.play; }
+function dgMark(i, scroll) {
+  const d = DG; if (!d) return;
+  d.cur = i;
+  $('stCnt').textContent = `Ayat ${i}`;
+  $('stBar').style.width = ((i - d.a + 1) / (d.b - d.a + 1) * 100) + '%';
+  document.querySelectorAll('.arow').forEach(r => r.classList.toggle('on', +r.dataset.i === i));
+  if (scroll) document.querySelector('.arow.on')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function dgGo(i) { if (PL) dgPlay(i); else dgMark(i, true); }
+function dgPlay(i) {
+  const d = DG; const list = []; if (i === 1 && d.a === 1 && d.s !== 1) list.push(0);
+  for (let k = i; k <= d.b; k++) list.push(k);
+  playSeq(d.s, list, { rep: d.rep, loop: d.loop, rate: d.rate, onAyah: idx => { if (idx > 0 && DG) dgMark(idx, true); dgBtn(); }, onEnd: () => dgBtn() });
+  dgBtn();
+}
+
+/* ---------- setor bacaan (penilaian suara) ---------- */
+let DICT; // undefined: belum siap, null: tidak tersedia
+/* Pengenalan suara bawaan browser (Chrome/Edge/Safari) untuk dipakai di luar Claude, mis. GitHub Pages */
+function makeWebSR() {
+  const C = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!C) return null;
+  let rec = null, cbP = () => {}, cbF = () => {}, cbS = () => {}, stopRes = null;
+  return {
+    onPartial(f) { cbP = f; }, onFinal(f) { cbF = f; }, onState(f) { cbS = f; },
+    start() {
+      return new Promise((res, rej) => {
+        try {
+          rec = new C(); rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+          let started = false;
+          rec.onstart = () => { started = true; cbS({ state: 'listening' }); res(); };
+          rec.onresult = e => {
+            const parts = []; let interim = '';
+            for (let i = 0; i < e.results.length; i++) {
+              const t = e.results[i][0].transcript.trim();
+              if (e.results[i].isFinal) { if (parts.length && t.startsWith(parts[parts.length - 1])) parts[parts.length - 1] = t; else if (t) parts.push(t); }
+              else interim += ' ' + t;
+            }
+            if (parts.length) cbF({ text: parts.join(' '), full: true });
+            cbP({ text: interim.trim() });
+          };
+          rec.onerror = e => { if (!started) rej({ code: /not-allowed|service-not-allowed/.test(e.error) ? 'not_granted' : e.error }); };
+          rec.onend = () => { rec = null; if (started) cbS({ state: 'idle', reason: 'stopped' }); if (stopRes) { stopRes(); stopRes = null; } };
+          rec.start();
+        } catch (err) { rej({ code: 'failed' }); }
+      });
+    },
+    stop() { return new Promise(r => { if (!rec) return r(); stopRes = r; try { rec.stop(); } catch (e) { r(); } }); }
+  };
+}
+let SR = null;
+const skel = w => norm(w).replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ئ/g, 'ي').replace(/ؤ/g, 'و').replace(/[اء]/g, '');
+const lev = (a, b) => { const m = a.length, n = b.length; let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; };
+const sim = (a, b) => (!a && !b) ? 1 : 1 - lev(a, b) / Math.max(a.length, b.length);
+function grade(expected, heard) {
+  const all = words(expected); const st = all.map(() => 'g');
+  const E = all.map((w, k) => ({ k, s: skel(w) })).filter(x => x.s);
+  const H = words(heard).map(skel).filter(Boolean);
+  const n = E.length, m = H.length, INF = 1e9;
+  const C = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(INF)), B = Array.from({ length: n + 1 }, () => new Array(m + 1));
+  C[0][0] = 0;
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    const c = C[i][j]; if (c >= INF) continue;
+    const up = (ii, jj, v, op) => { if (ii <= n && jj <= m && c + v < C[ii][jj]) { C[ii][jj] = c + v; B[ii][jj] = { i, j, op }; } };
+    if (i < n) up(i + 1, j, 1, { t: 'miss' });
+    if (j < m) up(i, j + 1, 0.6, { t: 'extra' });
+    if (i < n && j < m) { const x = sim(E[i].s, H[j]); up(i + 1, j + 1, 1 - x, { t: 'm', x, e: 1 }); }
+    if (i < n && j + 1 < m) { const x = sim(E[i].s, H[j] + H[j + 1]); if (x >= 0.8) up(i + 1, j + 2, 1 - x + 0.05, { t: 'm', x, e: 1 }); }
+    if (i + 1 < n && j < m) { const x = sim(E[i].s + E[i + 1].s, H[j]); if (x >= 0.8) up(i + 2, j + 1, 1 - x + 0.05, { t: 'm', x, e: 2 }); }
+  }
+  let i = n, j = m, extra = 0;
+  while (i > 0 || j > 0) {
+    const b = B[i][j]; if (!b) break;
+    if (b.op.t === 'miss') st[E[i - 1].k] = 'm';
+    else if (b.op.t === 'extra') extra++;
+    else { const cls = b.op.x >= 0.75 ? 'g' : b.op.x >= 0.5 ? 'y' : 'r'; for (let k = b.i; k < i; k++) st[E[k].k] = cls; }
+    i = b.i; j = b.j;
+  }
+  const pts = E.reduce((a, x) => a + (st[x.k] === 'g' ? 1 : st[x.k] === 'y' ? 0.5 : 0), 0);
+  return { st, score: n ? pts / n : 0, extra };
+}
+(async () => {
+  try { DICT = window.claude?.use ? ((await window.claude.use('dictation')) ?? null) : null; } catch (e) { DICT = null; }
+  if (!DICT) DICT = makeWebSR();
+  if (DICT) {
+    DICT.onPartial(({ text }) => { if (SR && SR.listening) { SR.partial = text || ''; liveUpd(); } });
+    DICT.onFinal(({ text, full }) => { if (SR && SR.listening && text) { SR.final = full ? text : SR.final + (SR.final ? ' ' : '') + text; SR.partial = ''; liveUpd(); } });
+    DICT.onState(({ state }) => {
+      if (!SR) return;
+      if (state === 'listening' && !SR.listening) { SR.listening = true; renderSetor(); }
+      else if (state === 'idle' && SR.listening && !SR.stopping) { SR.listening = false; setTimeout(finishRead, 300); }
+    });
+  }
+  if (SR && !SR.listening && !SR.res) renderSetor();
+})();
+function startSetor(s, a, b, part) {
+  SR = { s, a, b, part, i: a, show: false, listening: false, final: '', partial: '', res: null, msg: '', scores: {}, manual: false };
+  openStage('Setor Bacaan', `${S[s].nm} · ayat ${a}–${b}`);
+  loadSurah(s);
+  renderSetor();
+}
+function liveUpd() { const el = $('live'); if (el && SR) el.textContent = (SR.final + ' ' + SR.partial).trim() || 'Mendengarkan…'; }
+function renderSetor() {
+  const r = SR; if (!r) return;
+  const v = V[r.s][r.i - 1], n = r.b - r.a + 1, pos = r.i - r.a + 1;
+  $('stCnt').textContent = `Ayat ${r.i}`;
+  $('stBar').style.width = ((pos - 1) / n * 100) + '%';
+  let text;
+  if (r.res) text = words(v.ar).map((w, k) => `<span class="w ${r.res.st[k]}">${esc(w)}</span>`).join(' ') + ` <span style="font-size:.7em">﴿${v.i}﴾</span>`;
+  else text = wordsHtml(v, r.show ? 'lihat' : 'tutup');
+  const fallback = DICT === null || r.manual;
+  let mic = '';
+  if (!fallback) {
+    if (DICT === undefined) mic = `<button class="mic" disabled>${SVG.mic} Menyiapkan mikrofon…</button>`;
+    else if (r.listening) mic = `<button class="mic rec" id="mStop">${SVG.mic} Selesai membaca</button>`;
+    else if (!r.res) mic = `<button class="mic" id="mGo">${SVG.mic} Mulai membaca</button>`;
+  }
+  let result = '';
+  if (r.res) {
+    const p = Math.round(r.res.score * 100);
+    const verdict = r.res.score >= 0.9 ? ['MasyaAllah, bacaanmu sudah benar!', 'var(--ok)'] : r.res.score >= 0.7 ? ['Hampir benar, perhatikan kata yang berwarna.', '#c98a00'] : ['Belum lancar, dengarkan contoh lalu ulangi.', 'var(--pink)'];
+    result = `<div style="text-align:center;margin-top:14px"><div class="score" style="color:${verdict[1]}">${p}%</div><h3 style="font-size:24px;margin-top:6px">${verdict[0]}</h3>
+      ${r.manual ? '' : `<div class="legend"><span><b style="background:#c9f0dc"></b>benar</span><span><b style="background:#ffeaa3"></b>kurang jelas</span><span><b style="background:#ffd0da"></b>salah</span><span><b style="background:transparent;box-shadow:inset 0 0 0 2px #c22748"></b>terlewat</span></div>`}</div>`;
+  }
+  const self = fallback && !r.res ? `<p class="note" style="color:var(--ink)">${DICT === null ? 'Browser ini belum mendukung penilaian suara. Pakai Google Chrome di HP Android atau komputer agar bacaan bisa dinilai otomatis. Untuk sekarang, baca ayat lalu minta orang tua atau guru menyimak, atau nilai sendiri:' : 'Baca ayat, lalu buka teks dan nilai sendiri:'}</p>
+    <div class="row"><button class="btn" data-self="1">Lancar</button><button class="btn gh" data-self="0.6">Ada yang salah</button><button class="btn gh" data-self="0">Belum hafal</button></div>` : '';
+  $('stBody').innerHTML = `<div class="q" style="text-align:center">
+    <span class="stagebadge">Ayat ${pos} dari ${n}</span>
+    <p class="hint" style="margin-top:8px">${r.res ? 'Hasil penilaian bacaanmu:' : 'Baca ayat ini dari hafalan dengan suara jelas. Ketuk kotak untuk mengintip jika lupa.'}</p>
+    <div id="sText"><p class="ar">${text}</p></div>
+    ${r.listening || (r.final && !r.res) ? `<p class="live" id="live"></p>` : ''}
+    ${r.msg ? `<p class="note" style="color:var(--pink);font-weight:800">${esc(r.msg)}</p>` : ''}
+    ${mic}${self}${result}
+    <div class="row">
+      ${r.res ? `<button class="btn gh" id="sAgain">Ulangi</button>` : `<button class="btn gh" id="sShow">${r.show ? 'Tutup teks' : 'Lihat teks'}</button>`}
+      <button class="btn gh" id="sPlay">Dengar contoh</button>
+      ${r.res ? `<button class="btn pk" id="sNext">${r.i < r.b ? 'Ayat berikutnya' : 'Lihat hasil'}</button>` : `<button class="btn gh" id="sSkip">Lewati</button>`}
+      ${!fallback && !r.res && !r.listening ? '<button class="btn gh" id="sManual">Nilai sendiri</button>' : ''}
+    </div>
+    <p class="note">Penilaian otomatis memakai pengenalan suara: yang dicek adalah kata dan urutannya. Tajwid dan makhraj tetap perlu disimak ustadz atau ustadzah.</p>
+  </div>`;
+  liveUpd();
+  $('sText').addEventListener('click', e => { const w = e.target.closest('.w.hid'); if (w) w.classList.toggle('peek'); });
+  $('mGo')?.addEventListener('click', () => {
+    stopAudio();
+    Object.assign(r, { final: '', partial: '', res: null, msg: '', evaluated: false, stopping: false, listening: true });
+    DICT.start().catch(e => {
+      r.listening = false;
+      const code = String(e?.code || e?.message || e);
+      if (/not_granted/.test(code)) { r.manual = true; r.msg = 'Mikrofon tidak diizinkan. Izinkan mikrofon untuk situs ini di pengaturan browser, atau nilai sendiri dulu.'; }
+      else r.msg = 'Mikrofon belum bisa dipakai. Coba ketuk Mulai membaca lagi.';
+      if (SR === r) renderSetor();
+    });
+    renderSetor();
+  });
+  $('mStop')?.addEventListener('click', () => { r.stopping = true; const b = $('mStop'); if (b) { b.disabled = true; b.textContent = 'Menilai…'; } DICT.stop().catch(() => {}).finally(() => { r.listening = false; finishRead(); }); });
+  $('sShow')?.addEventListener('click', () => { r.show = !r.show; renderSetor(); });
+  $('sPlay').addEventListener('click', () => playSeq(r.s, [r.i]));
+  $('sAgain')?.addEventListener('click', () => { r.res = null; r.final = ''; r.msg = ''; r.show = false; renderSetor(); });
+  $('sNext')?.addEventListener('click', nextSetor);
+  $('sSkip')?.addEventListener('click', nextSetor);
+  $('sManual')?.addEventListener('click', () => { r.manual = true; renderSetor(); });
+  document.querySelectorAll('[data-self]').forEach(b => b.addEventListener('click', () => {
+    const sc = +b.dataset.self; r.res = { st: words(v.ar).map(() => sc >= 1 ? 'g' : sc > 0 ? 'y' : 'r'), score: sc };
+    record(sc); renderSetor();
+  }));
+}
+function record(sc) { const r = SR; r.scores[r.i] = Math.max(r.scores[r.i] || 0, sc); if (sc >= 0.9) setHafal(r.s, r.i); markDay(); save(); beep(sc >= 0.7); }
+function finishRead() {
+  const r = SR; if (!r || r.evaluated) return; r.evaluated = true; r.listening = false;
+  const txt = (r.final + ' ' + r.partial).trim();
+  if (!txt) { r.msg = 'Suara belum terdengar. Dekatkan ke mikrofon lalu coba lagi.'; return renderSetor(); }
+  if (!/[\u0621-\u064A]/.test(txt)) { r.msg = 'Pengenalan suara belum menangkap huruf Arab. Coba lagi dengan suara lebih jelas, atau pakai Nilai sendiri.'; r.final = ''; return renderSetor(); }
+  r.res = grade(V[r.s][r.i - 1].ar, txt);
+  record(r.res.score);
+  renderSetor();
+}
+function nextSetor() {
+  const r = SR; stopAudio();
+  if (r.i < r.b) { Object.assign(r, { i: r.i + 1, res: null, final: '', partial: '', msg: '', show: false }); renderSetor(); $('stage').scrollTop = 0; }
+  else doneSetor();
+}
+function doneSetor() {
+  const r = SR; const n = r.b - r.a + 1;
+  let sum = 0; for (let i = r.a; i <= r.b; i++) sum += r.scores[i] || 0;
+  const avg = sum / n; const st = avg >= 0.9 ? 3 : avg >= 0.75 ? 2 : avg >= 0.5 ? 1 : 0;
+  const key = `${r.s}|${r.part || 'all'}|setor`;
+  if (st > (P.stars[key] || 0)) P.stars[key] = st;
+  save(); if (st >= 2) confetti();
+  $('stBar').style.width = '100%'; $('stCnt').textContent = '';
+  const rows = []; for (let i = r.a; i <= r.b; i++) { const p = Math.round((r.scores[i] || 0) * 100); rows.push(`<div><span>Ayat ${i}</span><i><u style="width:${p}%;background:${p >= 90 ? 'var(--ok)' : p >= 70 ? 'var(--sun)' : 'var(--pink)'}"></u></i><strong>${r.scores[i] == null ? '–' : p + '%'}</strong></div>`); }
+  $('stBody').innerHTML = `<div class="q res"><div class="stars">${'★'.repeat(st)}<s>${'★'.repeat(3 - st)}</s></div><h3>${st === 3 ? 'Setoran lancar, barakallah!' : 'Setoran selesai'}</h3><p class="hint">Rata-rata ketepatan ${Math.round(avg * 100)}%. Ayat di bawah 90% perlu diulang dengan Tikrar.</p>
+    <div class="sumlist">${rows.join('')}</div>
+    <div class="row"><button class="btn" id="sRe">Setor lagi</button><button class="btn pk" id="sTik">Ulangi dengan Tikrar</button><button class="btn gh" id="home">Ke peta</button></div></div>`;
+  $('sRe').addEventListener('click', () => start('setor', r.s, r.a, r.b, r.part));
+  $('sTik').addEventListener('click', () => start('tikrar', r.s, r.a, r.b, r.part));
+  $('home').addEventListener('click', closeStage);
+}
+
+/* ---------- juz ---------- */
+function drawJuzBar() {
+  $('jlist').innerHTML = JORDER.map(j => {
+    const m = JMETA[j], f = m[0], l = m[m.length - 1], pct = juzHafal(j) / juzTotal(j) * 100;
+    const rg = f[0] === l[0] ? `${f[1]} ${f[3]}–${l[4]}` : `${f[1]} ${f[3] > 1 ? f[3] : ''} – ${l[1]} ${l[4] < l[5] ? l[4] : ''}`;
+    return `<button class="jc" data-j="${j}" aria-pressed="${j === JZ}"><b>Juz ${j}</b><span>${esc(rg.replace(/\s+/g, ' ').trim())}</span><i><u style="width:${pct}%"></u></i></button>`;
+  }).join('');
+  const m = JMETA[JZ], f = m[0], l = m[m.length - 1];
+  $('hJuz').textContent = `Juz ${JZ}`;
+  $('hSub').textContent = `${f[1]} ayat ${f[3]} sampai ${l[1]} ayat ${l[4]} · ${m.length} surah · ${juzTotal(JZ)} ayat`;
+  $('stHafalL').textContent = `dari ${juzTotal(JZ)} ayat dihafal`;
+}
+async function pickJuz(j, scroll) {
+  stopAudio(); D = []; JZ = j; P.juz = j; save();
+  try { history.replaceState(null, '', '#juz-' + j); } catch (e) {}
+  drawJuzBar();
+  $('map').style.aspectRatio = '480/360';
+  $('map').innerHTML = '<div class="mapmsg">Memuat peta surah…</div>';
+  try { const raw = await loadJuz(j); if (JZ !== j) return; useJuz(j, raw); drawMap(); }
+  catch (e) { $('map').innerHTML = '<div class="mapmsg">Data juz gagal dimuat. Periksa koneksi lalu ketuk juz lagi.</div>'; }
+  if (scroll) $('map').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  document.querySelector('.jc[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+$('jlist').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) pickJuz(+b.dataset.j, false); });
+addEventListener('hashchange', () => { const m = /^#juz-(\d+)$/.exec(location.hash); if (m && JMETA[m[1]] && +m[1] !== JZ) pickJuz(+m[1]); });
+
+/* ---------- nama & sapaan ---------- */
+const AVC = ['#ffcf3a', '#ff8fa3', '#8fd3d6', '#b7e08a', '#ffb870', '#c9b8ff'];
+const totalHafal = p => Object.values(p.hafal || {}).reduce((a, h) => a + Object.keys(h).length, 0);
+const relDay = t => {
+  if (!t) return '';
+  const d = new Date(t), n = new Date(); const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), b = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  const k = Math.round((b - a) / 864e5);
+  return k <= 0 ? 'hari ini' : k === 1 ? 'kemarin' : k < 7 ? `${k} hari lalu` : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
+};
+const ayatTxt = L => L.a === L.b ? `ayat ${L.a}` : `ayat ${L.a}–${L.b}`;
+function lastInfo(p) {
+  const L = p.lastSetor;
+  if (L) return { j: L.j, s: L.s, nm: L.nm || (metaOf(L.j, L.s) || [])[1] || '', a: L.a, b: L.b, t: L.t, setor: true };
+  const X = p.last;
+  if (X && X.s !== 'ujian' && metaOf(X.j || 29, X.s)) return { j: X.j || 29, s: X.s, nm: metaOf(X.j || 29, X.s)[1], a: X.a, b: X.b, setor: false };
+  return null;
+}
+function showWelcome() {
+  stopAudio();
+  if ($('stage').classList.contains('on')) closeStage();
+  closeSheet(); $('greet').classList.remove('on');
+  $('plist').innerHTML = PROFILES.map((p, k) => {
+    const d = Object.assign(blank(), profData(p.id) || {}), L = lastInfo(d), h = totalHafal(d);
+    const sub = L ? `Terakhir: Juz ${L.j} · ${esc(L.nm)} ${ayatTxt(L)} · ${h} ayat hafal` : 'Belum ada setoran';
+    return `<div class="pi"><button class="pgo" data-id="${p.id}"><span class="av" style="background:${AVC[k % AVC.length]}">${esc((p.name.trim()[0] || '?').toUpperCase())}</span><span><strong>${esc(p.name)}</strong><small>${sub}</small></span></button><button class="pdel" data-del="${p.id}" aria-label="Hapus nama ${esc(p.name)}">Hapus</button></div>`;
+  }).join('');
+  $('plabel').textContent = PROFILES.length ? 'Nama baru' : 'Tulis namamu untuk mulai';
+  $('perr').textContent = '';
+  $('welcome').classList.add('on'); $('welcome').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function enterApp(id, greet) {
+  useProfile(id);
+  const p = PROFILES.find(x => x.id === id);
+  $('whoName').textContent = p ? p.name : '';
+  $('welcome').classList.remove('on'); document.body.style.overflow = '';
+  $('stDay').textContent = streak();
+  const h = /^#juz-(\d+)$/.exec(location.hash);
+  const L = lastInfo(P);
+  const j = JMETA[P.juz] ? P.juz : (L ? L.j : (h && JMETA[h[1]] ? +h[1] : 29));
+  pickJuz(j);
+  if (greet) showGreet();
+}
+function showGreet() {
+  const p = PROFILES.find(x => x.id === WHO); const L = lastInfo(P);
+  $('gName').textContent = (p ? p.name : '') + '!';
+  if (L) $('gLast').innerHTML = `${L.setor ? 'Terakhir kamu sudah setoran' : 'Terakhir kamu berlatih'} <b>Juz ${L.j}</b>, surah <b>${esc(L.nm)}</b> <b>${ayatTxt(L)}</b>${L.t ? ` (${relDay(L.t)})` : ''}.`;
+  else $('gLast').textContent = 'Kamu belum punya setoran. Yuk mulai hafalan pertamamu hari ini!';
+  $('gGo').textContent = L ? 'Lanjutkan setoran' : 'Mulai menghafal';
+  $('greet').classList.add('on'); $('gGo').focus();
+}
+$('plist').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    if (!del.classList.contains('sure')) { document.querySelectorAll('.pdel.sure').forEach(b => { b.classList.remove('sure'); b.textContent = 'Hapus'; }); del.classList.add('sure'); del.textContent = 'Yakin hapus?'; return; }
+    delProfile(del.dataset.del); showWelcome(); return;
+  }
+  const go = e.target.closest('[data-id]'); if (go) enterApp(go.dataset.id, true);
+});
+$('padd').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('pname').value.replace(/\s+/g, ' ').trim();
+  if (!name) { $('perr').textContent = 'Tulis nama dulu ya.'; $('pname').focus(); return; }
+  const ex = PROFILES.find(p => p.name.toLowerCase() === name.toLowerCase());
+  const id = ex ? ex.id : addProfile(name);
+  $('pname').value = '';
+  enterApp(id, true);
+});
+$('whoBtn').addEventListener('click', showWelcome);
+$('gClose').addEventListener('click', () => $('greet').classList.remove('on'));
+$('gGo').addEventListener('click', async () => {
+  $('greet').classList.remove('on');
+  const L = lastInfo(P); if (!L) return;
+  await pickJuz(L.j);
+  if (!D.length) return;
+  let s = L.s, a = (L.b || L.a) + 1;
+  if (!S[s] || a > S[s].hi) { const k = D.findIndex(x => x.n === s); const nx = D[k + 1]; if (nx) { s = nx.n; a = nx.lo; } else { s = L.s; a = S[s] ? S[s].lo : 1; } }
+  if (!S[s]) return;
+  openSheet(s);
+  SEL.a = a; SEL.b = Math.min(S[s].hi, a + (P.target || 5) - 1); SEL.anc = 0; renderSheet();
+});
+
+/* ---------- boot ---------- */
+const boot = d => {
+  if (d && d.PROFILES && !PROFILES.length) PROFILES = d.PROFILES;
+  if (d && d.STORE) Object.assign(STORE, d.STORE);
+  if (d && d.WHO && PROFILES.some(p => p.id === d.WHO)) { if (d.P) STORE[d.WHO] = d.P; enterApp(d.WHO, false); return; }
+  showWelcome();
+  setTimeout(() => { try { $('pname').focus({ preventScroll: true }); } catch (e) {} }, 50);
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
