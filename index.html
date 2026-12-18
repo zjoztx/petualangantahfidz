@@ -421,8 +421,9 @@ function useJuz(j, raw) {
 }
 async function loadJuz(j) {
   if (!CACHE[j]) {
-    const r = await fetch(`data/j${j}.json`);
-    if (!r.ok) throw new Error('gagal memuat');
+    let r = null;
+    for (const u of [`data/j${j}.json`, `j${j}.json`]) { try { r = await fetch(u); if (r.ok) break; } catch (e) {} r = null; }
+    if (!r) throw new Error('gagal memuat');
     CACHE[j] = await r.json();
   }
   return CACHE[j];
